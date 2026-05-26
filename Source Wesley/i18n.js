@@ -170,6 +170,12 @@ const TRANSLATIONS = {
         kwTelat: ["telat", "terlambat"],
         kwLembur: ["lembur", "overtime"],
         kwBolos: ["bolos", "alpa", "absen"],
+
+        // Positions
+        Staff: "Staff",
+        Teknisi: "Teknisi",
+        Admin: "Admin",
+        Manager: "Manager",
     },
 
     en: {
@@ -338,13 +344,19 @@ const TRANSLATIONS = {
         kwTelat: ["late", "tardy", "terlambat"],
         kwLembur: ["overtime", "lembur"],
         kwBolos: ["absent", "absence", "absen", "skip"],
+
+        // Positions
+        Staff: "Staff",
+        Teknisi: "Technician",
+        Admin: "Admin",
+        Manager: "Manager",
     }
 };
 
 // ============================================================
 // Language state & core helpers
 // ============================================================
-let currentLang = localStorage.getItem('smartAbsensiLang') || 'id';
+let currentLang = localStorage.getItem('smartAbsensiLang') || 'en';
 
 function t(key) {
     return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key] !== undefined)
@@ -421,6 +433,18 @@ function applyTranslations() {
         const tabId = activeTab.id.replace('tab-', '');
         const titleEl = document.getElementById('page-title');
         if (titleEl && tabTitleMap[tabId]) titleEl.innerText = t(tabTitleMap[tabId]);
+    }
+
+    // Render dynamic payroll rules formatted in currency
+    if (typeof formatRupiah === 'function') {
+        const baseEl = document.getElementById('rule-base-salary');
+        if (baseEl) baseEl.innerText = formatRupiah(BASE_SALARY);
+        
+        const otEl = document.getElementById('rule-overtime-bonus');
+        if (otEl) otEl.innerText = `+ ${formatRupiah(OVERTIME_BONUS)}`;
+        
+        const abEl = document.getElementById('rule-absence-penalty');
+        if (abEl) abEl.innerText = `- ${formatRupiah(ABSENCE_PENALTY)}`;
     }
 
     // Re-render dynamic content so it picks up the new language

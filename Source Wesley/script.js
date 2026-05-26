@@ -225,8 +225,10 @@ function showToast(message, isError = false) {
     setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 3500);
 }
 
-const formatRupiah = (number) =>
-    new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+const formatRupiah = (number) => {
+    const locale = currentLang === 'en' ? 'en-US' : 'id-ID';
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+};
 
 function parseTime(timeStr) {
     if (!timeStr || timeStr === "" || timeStr === "-") return 0;
@@ -399,7 +401,7 @@ function renderDashboard() {
                     <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm font-medium ${isLate ? 'text-orange-600' : 'text-gray-700'} whitespace-nowrap">${log.timeIn}</td>
                     <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm ${isOvertime ? 'text-purple-600 font-bold' : 'text-gray-500'} whitespace-nowrap">${log.timeOut || '-'}</td>
                     <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm font-bold text-gray-800 whitespace-nowrap">${log.name || t('kartuTidakValid')}</td>
-                    <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-500 whitespace-nowrap">${log.position || '-'}</td>
+                    <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-500 whitespace-nowrap">${log.position ? t(log.position) : '-'}</td>
                     <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">${statusTags}</td>
                 </tr>
             `;
@@ -429,7 +431,7 @@ function renderEmployees() {
                         <span class="font-medium text-xs md:text-sm text-gray-900">${emp.firstName} ${emp.lastName || ''}</span>
                     </div>
                 </td>
-                <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-500 whitespace-nowrap"><span class="px-2 md:px-2.5 py-0.5 md:py-1 bg-gray-100 rounded-lg text-[10px] md:text-xs font-semibold">${emp.position}</span></td>
+                <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-500 whitespace-nowrap"><span class="px-2 md:px-2.5 py-0.5 md:py-1 bg-gray-100 rounded-lg text-[10px] md:text-xs font-semibold">${t(emp.position)}</span></td>
                 <td class="px-4 md:px-6 py-3 md:py-4 text-center whitespace-nowrap">
                     <button class="bg-white border border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-300 px-2.5 md:px-3 py-1 md:py-1.5 rounded-lg text-[10px] md:text-xs font-medium shadow-sm transition-all" onclick="event.stopPropagation(); openProfileDetail('${emp.nip}')">${t('btnSlipGaji')}</button>
                 </td>
@@ -463,7 +465,7 @@ function renderSalary() {
             <tr class="hover:bg-blue-50/50 transition-colors">
                 <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
                     <div class="font-bold text-xs md:text-sm text-gray-900">${emp.firstName} ${emp.lastName || ''}</div>
-                    <div class="text-[9px] md:text-[10px] uppercase font-semibold text-gray-400 mt-0.5">${emp.position}</div>
+                    <div class="text-[9px] md:text-[10px] uppercase font-semibold text-gray-400 mt-0.5">${t(emp.position)}</div>
                 </td>
                 <td class="px-4 md:px-6 py-3 md:py-4 text-center whitespace-nowrap">
                     <div class="inline-flex flex-col items-center">
@@ -715,7 +717,7 @@ function openProfileDetail(nip) {
 
     document.getElementById('prof-avatar').innerText = emp.firstName.charAt(0);
     document.getElementById('prof-name').innerText   = `${emp.firstName} ${emp.lastName || ''}`;
-    document.getElementById('prof-pos').innerText    = emp.position;
+    document.getElementById('prof-pos').innerText    = t(emp.position);
     document.getElementById('prof-nip').innerText    = emp.nip;
 
     const logs         = attendanceLogs.filter(l => l.nip === nip);
