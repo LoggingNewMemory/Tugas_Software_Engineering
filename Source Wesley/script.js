@@ -32,8 +32,40 @@ let attendanceLogs = [];
 let lastDataHash   = "";
 
 // ============================================================
-// INIT
+// INIT & THEME STATE
 // ============================================================
+let currentTheme = localStorage.getItem('smartAbsensiTheme') || 'light';
+
+function applyTheme() {
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const themeIcon = document.getElementById('theme-toggle-icon');
+    
+    if (currentTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        if (themeIcon) {
+            themeIcon.setAttribute('data-lucide', 'sun');
+        }
+    } else {
+        document.documentElement.classList.remove('dark');
+        if (themeIcon) {
+            themeIcon.setAttribute('data-lucide', 'moon');
+        }
+    }
+    
+    // Update theme toggle button tooltip using translation
+    if (themeBtn && typeof t === 'function') {
+        themeBtn.title = currentTheme === 'dark' ? t('switchLightMode') : t('switchDarkMode');
+    }
+    
+    lucide.createIcons();
+}
+
+function toggleTheme() {
+    currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('smartAbsensiTheme', currentTheme);
+    applyTheme();
+}
+
 lucide.createIcons();
 
 window.onload = () => {
@@ -45,6 +77,9 @@ window.onload = () => {
     document.getElementById('sheet-iframe').src = iframeUrl;
 
     setupPullToRefresh();
+
+    // Apply saved theme on load
+    applyTheme();
 
     // Apply saved language on load
     applyTranslations();
@@ -158,14 +193,14 @@ function toggleSidebar() {
 function switchTab(tabId) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('aside a').forEach(el => {
-        el.classList.remove('bg-blue-50', 'border-r-4', 'border-blue-600', 'text-blue-600');
-        el.classList.add('text-gray-600');
+        el.classList.remove('bg-blue-50', 'border-r-4', 'border-blue-600', 'text-blue-600', 'dark:bg-blue-950/30', 'dark:text-blue-400', 'dark:border-blue-500');
+        el.classList.add('text-gray-600', 'dark:text-slate-400');
     });
 
     document.getElementById(`tab-${tabId}`).classList.add('active');
     const navItem = document.getElementById(`nav-${tabId}`);
-    navItem.classList.remove('text-gray-600');
-    navItem.classList.add('bg-blue-50', 'border-r-4', 'border-blue-600', 'text-blue-600');
+    navItem.classList.remove('text-gray-600', 'dark:text-slate-400');
+    navItem.classList.add('bg-blue-50', 'border-r-4', 'border-blue-600', 'text-blue-600', 'dark:bg-blue-950/30', 'dark:text-blue-400', 'dark:border-blue-500');
 
     const titleMap = {
         'dashboard'  : 'titleDashboard',

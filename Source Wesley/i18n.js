@@ -176,6 +176,10 @@ const TRANSLATIONS = {
         Teknisi: "Teknisi",
         Admin: "Admin",
         Manager: "Manager",
+
+        // Dark Mode
+        switchLightMode: "Ganti ke Mode Terang",
+        switchDarkMode: "Ganti ke Mode Gelap",
     },
 
     en: {
@@ -350,6 +354,10 @@ const TRANSLATIONS = {
         Teknisi: "Technician",
         Admin: "Admin",
         Manager: "Manager",
+
+        // Dark Mode
+        switchLightMode: "Switch to Light Mode",
+        switchDarkMode: "Switch to Dark Mode",
     }
 };
 
@@ -388,6 +396,14 @@ function applyTranslations() {
             ? `<span class="fi fi-gb"></span> EN`
             : `<span class="fi fi-id"></span> ID`;
         langBtn.title = currentLang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
+    }
+
+    // Update theme toggle button title
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+        themeBtn.title = (typeof currentTheme !== 'undefined' && currentTheme === 'dark')
+            ? t('switchLightMode')
+            : t('switchDarkMode');
     }
 
     // Helper: set innerText safely

@@ -45,3 +45,149 @@ body {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
 }
+
+/* Dark Mode customizations */
+.dark body {
+    background-color: #0f172a; /* slate-900 */
+}
+
+/* Custom dark scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+    background: #334155; /* slate-700 */
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #475569; /* slate-600 */
+}
+
+/* Dark mode glass card */
+.dark .glass-card {
+    background: rgba(15, 23, 42, 0.85); /* translucent slate-900 */
+    border-color: rgba(51, 65, 85, 0.5); /* translucent slate-700 */
+}
+
+/* Dark Mode overrides for Tailwind utilities */
+.dark .bg-white {
+    background-color: #1e293b !important; /* slate-800 */
+}
+.dark .bg-gray-50 {
+    background-color: #0f172a !important; /* slate-900 */
+}
+.dark .bg-gray-50\/50 {
+    background-color: rgba(15, 23, 42, 0.5) !important; /* slate-900/50 */
+}
+.dark .bg-gray-50\/20 {
+    background-color: rgba(15, 23, 42, 0.2) !important;
+}
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+    border-color: #334155 !important; /* slate-700 */
+}
+.dark .text-gray-800,
+.dark .text-gray-900 {
+    color: #f8fafc !important; /* slate-50 */
+}
+.dark .text-gray-700 {
+    color: #cbd5e1 !important; /* slate-300 */
+}
+.dark .text-gray-600,
+.dark .text-gray-500 {
+    color: #94a3b8 !important; /* slate-400 */
+}
+
+/* Interactive & dynamic overrides */
+.dark .bg-blue-50 {
+    background-color: rgba(30, 41, 59, 0.8) !important;
+    color: #60a5fa !important;
+}
+.dark .text-blue-600 {
+    color: #60a5fa !important;
+}
+.dark .bg-green-50 {
+    background-color: rgba(20, 83, 45, 0.2) !important;
+    color: #4ade80 !important;
+    border-color: rgba(22, 101, 52, 0.4) !important;
+}
+.dark .bg-amber-50 {
+    background-color: rgba(120, 53, 4, 0.15) !important;
+    color: #fbbf24 !important;
+    border-color: rgba(146, 64, 14, 0.3) !important;
+}
+.dark .text-amber-800 {
+    color: #fef08a !important;
+}
+.dark .bg-blue-50\/50 {
+    background-color: rgba(30, 41, 59, 0.4) !important;
+    border-color: #334155 !important;
+    color: #93c5fd !important;
+}
+.dark .bg-purple-50 {
+    background-color: rgba(88, 28, 135, 0.15) !important;
+    border-color: rgba(107, 33, 168, 0.3) !important;
+}
+.dark .text-purple-900 {
+    color: #d8b4fe !important;
+}
+.dark .text-purple-600 {
+    color: #c084fc !important;
+}
+.dark .bg-purple-100 {
+    background-color: rgba(88, 28, 135, 0.3) !important;
+}
+
+/* Modal specific overrides */
+.dark .bg-green-50\/50 {
+    background-color: rgba(20, 83, 45, 0.2) !important;
+    border-color: rgba(22, 101, 52, 0.4) !important;
+}
+.dark .text-green-700 {
+    color: #4ade80 !important;
+}
+.dark .bg-red-50\/50 {
+    background-color: rgba(127, 29, 29, 0.2) !important;
+    border-color: rgba(153, 27, 27, 0.4) !important;
+}
+.dark .text-red-700 {
+    color: #fca5a5 !important;
+}
+.dark .bg-orange-50\/50 {
+    background-color: rgba(124, 45, 18, 0.2) !important;
+    border-color: rgba(154, 52, 18, 0.4) !important;
+}
+.dark .text-orange-700 {
+    color: #fdba74 !important;
+}
+.dark .bg-purple-50\/50 {
+    background-color: rgba(88, 28, 135, 0.2) !important;
+    border-color: rgba(107, 33, 168, 0.4) !important;
+}
+.dark .text-purple-700 {
+    color: #d8b4fe !important;
+}
+
+/* Tables, Inputs & Modals */
+.dark table thead {
+    background-color: #0f172a !important;
+}
+.dark table tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.4) !important;
+}
+.dark .divide-gray-100 > * + * {
+    border-color: #334155 !important;
+}
+.dark .divide-gray-50 > * + * {
+    border-color: #334155 !important;
+}
+.dark input,
+.dark select {
+    background-color: #0f172a !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+.dark input::placeholder {
+    color: #475569 !important;
+}
+.dark #profileModalContent {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+}
