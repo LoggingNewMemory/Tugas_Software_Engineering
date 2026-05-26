@@ -46,6 +46,9 @@ window.onload = () => {
 
     setupPullToRefresh();
 
+    // Apply saved language on load
+    applyTranslations();
+
     if (API_URL) {
         fetchData();
         setInterval(silentFetchData, 8000);
@@ -70,7 +73,7 @@ async function silentFetchData() {
                 attendanceLogs = data.attendance;
                 employees      = data.employees;
                 renderAll();
-                showToast("Live Update: Data absen baru masuk!");
+                showToast(t('toastLiveUpdate'));
 
                 const iframe = document.getElementById('sheet-iframe');
                 iframe.src = iframe.src;
@@ -112,15 +115,15 @@ function setupPullToRefresh() {
             syncPopup.style.transform = `translate(-50%, ${Math.min((distance * 0.4) - 50, 24)}px)`;
 
             if (distance > 150) {
-                if (syncText.innerText !== "Lepaskan untuk sinkron") {
-                    syncText.innerText = "Lepaskan untuk sinkron";
+                if (syncText.innerText !== t('syncLepaskan')) {
+                    syncText.innerText = t('syncLepaskan');
                     syncSpinner.setAttribute('data-lucide', 'refresh-cw');
                     syncSpinner.classList.add('animate-spin');
                     lucide.createIcons();
                 }
             } else {
-                if (syncText.innerText !== "Tarik ke bawah...") {
-                    syncText.innerText = "Tarik ke bawah...";
+                if (syncText.innerText !== t('syncTarik')) {
+                    syncText.innerText = t('syncTarik');
                     syncSpinner.setAttribute('data-lucide', 'arrow-down-circle');
                     syncSpinner.classList.remove('animate-spin');
                     lucide.createIcons();
@@ -164,16 +167,16 @@ function switchTab(tabId) {
     navItem.classList.remove('text-gray-600');
     navItem.classList.add('bg-blue-50', 'border-r-4', 'border-blue-600', 'text-blue-600');
 
-    const titles = {
-        'dashboard'  : 'Overview Dashboard',
-        'karyawan'   : 'Database Karyawan',
-        'pendaftaran': 'Pendaftaran Kartu Baru',
-        'penggajian' : 'Laporan Penggajian',
-        'ai'         : 'AI Database Classification',
-        'spreadsheet': 'Live Database (Sheets)',
-        'pengaturan' : 'Pengaturan Koneksi'
+    const titleMap = {
+        'dashboard'  : 'titleDashboard',
+        'karyawan'   : 'titleKaryawan',
+        'pendaftaran': 'titlePendaftaran',
+        'penggajian' : 'titlePenggajian',
+        'ai'         : 'titleAI',
+        'spreadsheet': 'titleSpreadsheet',
+        'pengaturan' : 'titlePengaturan'
     };
-    document.getElementById('page-title').innerText = titles[tabId];
+    document.getElementById('page-title').innerText = t(titleMap[tabId] || 'titleDashboard');
 
     if (window.innerWidth < 768) {
         const sidebar = document.getElementById('sidebar');
@@ -241,7 +244,7 @@ function parseTime(timeStr) {
 // ============================================================
 async function fetchData() {
     if (!API_URL || !API_URL.startsWith('http') || API_URL.includes('...')) {
-        showToast("URL API tidak valid! Pastikan Anda memasukkan URL asli yang valid.", true);
+        showToast(t('toastURLTidakValid'), true);
         loadMockData();
         return;
     }
@@ -254,7 +257,7 @@ async function fetchData() {
     const syncSpinner = document.getElementById('sync-spinner');
 
     syncPopup.style.transform = 'translate(-50%, 24px)';
-    syncText.innerText = "Mensinkronisasi...";
+    syncText.innerText = t('syncSedang');
     syncSpinner.setAttribute('data-lucide', 'refresh-cw');
     syncSpinner.className = "w-4 h-4 md:w-5 md:h-5 text-blue-600 animate-spin";
     lucide.createIcons();
@@ -272,7 +275,7 @@ async function fetchData() {
             employees      = data.employees;
 
             isSimulated = false;
-            document.getElementById('status-text').innerText = "Live Connected";
+            document.getElementById('status-text').innerText = t('liveConnected');
             document.getElementById('status-indicator').classList.replace('bg-orange-500', 'bg-green-500');
 
             renderAll();
@@ -280,7 +283,7 @@ async function fetchData() {
             const iframe = document.getElementById('sheet-iframe');
             iframe.src = iframe.src;
 
-            syncText.innerText = "Sinkronisasi Sukses!";
+            syncText.innerText = t('syncSukses');
             syncSpinner.setAttribute('data-lucide', 'check-circle-2');
             syncSpinner.className = "w-4 h-4 md:w-5 md:h-5 text-green-500";
             lucide.createIcons();
@@ -288,7 +291,7 @@ async function fetchData() {
     } catch (error) {
         console.error("Fetch error:", error);
 
-        syncText.innerText = "Gagal Sinkronisasi!";
+        syncText.innerText = t('syncGagal');
         syncSpinner.setAttribute('data-lucide', 'x-circle');
         syncSpinner.className = "w-4 h-4 md:w-5 md:h-5 text-red-500";
         lucide.createIcons();
@@ -309,7 +312,7 @@ function submitRegistration(e) {
     e.preventDefault();
 
     if (!API_URL || !API_URL.startsWith('http') || API_URL.includes('...')) {
-        alert("Anda harus memasukkan URL API Google Script yang valid di menu Pengaturan terlebih dahulu!");
+        alert(t('alertURLKosong'));
         switchTab('pengaturan');
         return;
     }
@@ -321,7 +324,7 @@ function submitRegistration(e) {
 
     const btn          = document.getElementById('btn-register');
     const originalHTML = btn.innerHTML;
-    btn.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-4 w-4 md:h-5 md:w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Memproses...`;
+    btn.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-4 w-4 md:h-5 md:w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> ${t('btnMemproses')}`;
     btn.disabled = true;
 
     const payload = {
@@ -335,15 +338,15 @@ function submitRegistration(e) {
         headers: { 'Content-Type': 'application/json' },
         body   : JSON.stringify(payload)
     }).then(() => {
-        showToast("Berhasil! Kartu sudah masuk ke Database.");
+        showToast(t('toastBerhasil'));
         document.getElementById('regForm').reset();
-        btn.innerHTML = `<i data-lucide="save" class="w-4 h-4 md:w-5 md:h-5 mr-2"></i> Simpan ke Database`;
+        btn.innerHTML = `<i data-lucide="save" class="w-4 h-4 md:w-5 md:h-5 mr-2"></i> ${t('btnSimpan')}`;
         btn.disabled  = false;
         lucide.createIcons();
         setTimeout(fetchData, 1500);
     }).catch(() => {
-        showToast("Gagal mendaftarkan. Cek koneksi Anda.", true);
-        btn.innerHTML = `<i data-lucide="save" class="w-4 h-4 md:w-5 md:h-5 mr-2"></i> Coba Lagi`;
+        showToast(t('toastGagalDaftar'), true);
+        btn.innerHTML = `<i data-lucide="save" class="w-4 h-4 md:w-5 md:h-5 mr-2"></i> ${t('btnCobaLagi')}`;
         btn.disabled  = false;
         lucide.createIcons();
     });
@@ -385,17 +388,17 @@ function renderDashboard() {
             const isOvertime = tOut > OVERTIME_LIMIT;
 
             let statusTags = "";
-            if (isLate)                        statusTags += `<span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase mr-1 whitespace-nowrap">Telat</span>`;
-            if (isOvertime)                    statusTags += `<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase mr-1 whitespace-nowrap">Lembur</span>`;
-            if (!isLate && !isOvertime && log.timeOut) statusTags += `<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase whitespace-nowrap">Normal</span>`;
-            if (!log.timeOut)                  statusTags += `<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase whitespace-nowrap">Di Kantor</span>`;
+            if (isLate)                           statusTags += `<span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase mr-1 whitespace-nowrap">${t('tagTelat')}</span>`;
+            if (isOvertime)                       statusTags += `<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase mr-1 whitespace-nowrap">${t('tagLembur')}</span>`;
+            if (!isLate && !isOvertime && log.timeOut) statusTags += `<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase whitespace-nowrap">${t('tagNormal')}</span>`;
+            if (!log.timeOut)                     statusTags += `<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-semibold text-[9px] md:text-[10px] uppercase whitespace-nowrap">${t('tagDiKantor')}</span>`;
 
             tbody.innerHTML += `
                 <tr class="hover:bg-blue-50/50 transition-colors">
                     <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-600 whitespace-nowrap">${log.date}</td>
                     <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm font-medium ${isLate ? 'text-orange-600' : 'text-gray-700'} whitespace-nowrap">${log.timeIn}</td>
                     <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm ${isOvertime ? 'text-purple-600 font-bold' : 'text-gray-500'} whitespace-nowrap">${log.timeOut || '-'}</td>
-                    <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm font-bold text-gray-800 whitespace-nowrap">${log.name || 'Kartu Tidak Valid'}</td>
+                    <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm font-bold text-gray-800 whitespace-nowrap">${log.name || t('kartuTidakValid')}</td>
                     <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-500 whitespace-nowrap">${log.position || '-'}</td>
                     <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">${statusTags}</td>
                 </tr>
@@ -428,7 +431,7 @@ function renderEmployees() {
                 </td>
                 <td class="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-500 whitespace-nowrap"><span class="px-2 md:px-2.5 py-0.5 md:py-1 bg-gray-100 rounded-lg text-[10px] md:text-xs font-semibold">${emp.position}</span></td>
                 <td class="px-4 md:px-6 py-3 md:py-4 text-center whitespace-nowrap">
-                    <button class="bg-white border border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-300 px-2.5 md:px-3 py-1 md:py-1.5 rounded-lg text-[10px] md:text-xs font-medium shadow-sm transition-all" onclick="event.stopPropagation(); openProfileDetail('${emp.nip}')">Slip Gaji</button>
+                    <button class="bg-white border border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-300 px-2.5 md:px-3 py-1 md:py-1.5 rounded-lg text-[10px] md:text-xs font-medium shadow-sm transition-all" onclick="event.stopPropagation(); openProfileDetail('${emp.nip}')">${t('btnSlipGaji')}</button>
                 </td>
             </tr>
         `;
@@ -464,19 +467,19 @@ function renderSalary() {
                 </td>
                 <td class="px-4 md:px-6 py-3 md:py-4 text-center whitespace-nowrap">
                     <div class="inline-flex flex-col items-center">
-                        <span class="font-bold text-xs md:text-sm text-gray-800">${daysPresent} <span class="text-[9px] md:text-xs font-normal text-gray-500">hari</span></span>
-                        ${lateDays > 0 ? `<span class="text-[9px] md:text-[10px] text-orange-500 font-medium">${lateDays}x Telat</span>` : ''}
+                        <span class="font-bold text-xs md:text-sm text-gray-800">${daysPresent} <span class="text-[9px] md:text-xs font-normal text-gray-500">${t('unitHari')}</span></span>
+                        ${lateDays > 0 ? `<span class="text-[9px] md:text-[10px] text-orange-500 font-medium">${lateDays}${t('xTelat')}</span>` : ''}
                     </div>
                 </td>
                 <td class="px-4 md:px-6 py-3 md:py-4 text-center whitespace-nowrap">
                     <div class="inline-flex flex-col items-center">
-                        <span class="font-bold text-xs md:text-sm text-purple-700">${overtimeDays} <span class="text-[9px] md:text-xs font-normal text-purple-400">kali</span></span>
+                        <span class="font-bold text-xs md:text-sm text-purple-700">${overtimeDays} <span class="text-[9px] md:text-xs font-normal text-purple-400">${t('unitKali')}</span></span>
                         <span class="text-[9px] md:text-xs text-green-600 font-medium">+${formatRupiah(bonus)}</span>
                     </div>
                 </td>
                 <td class="px-4 md:px-6 py-3 md:py-4 text-center whitespace-nowrap">
                     <div class="inline-flex flex-col items-center">
-                        <span class="font-bold text-xs md:text-sm text-red-600">${daysAbsent} <span class="text-[9px] md:text-xs font-normal text-red-400">hari</span></span>
+                        <span class="font-bold text-xs md:text-sm text-red-600">${daysAbsent} <span class="text-[9px] md:text-xs font-normal text-red-400">${t('unitHari')}</span></span>
                         <span class="text-[9px] md:text-xs text-red-500 font-medium">-${formatRupiah(penalty)}</span>
                     </div>
                 </td>
@@ -501,7 +504,16 @@ function runAIClassification() {
     const tbody = document.getElementById('ai-classification-body');
     tbody.innerHTML = '';
 
-    let classCounts = { "Beresiko": 0, "Sangat Produktif": 0, "Stabil": 0, "Warning": 0 };
+    const labelBeresiko      = t('aiBeresiko');
+    const labelProduktif     = t('aiSangatProduktif');
+    const labelStabil        = t('aiStabil');
+    const labelWarning       = t('aiWarning');
+
+    let classCounts = {};
+    classCounts[labelBeresiko]  = 0;
+    classCounts[labelProduktif] = 0;
+    classCounts[labelStabil]    = 0;
+    classCounts[labelWarning]   = 0;
 
     employees.forEach(emp => {
         const logs       = attendanceLogs.filter(l => l.nip === emp.nip);
@@ -521,32 +533,32 @@ function runAIClassification() {
         let recommendation = "";
 
         if (absentDays >= 3 || lateDays >= 5) {
-            aiClass        = "Beresiko";
-            classCounts["Beresiko"]++;
+            aiClass        = labelBeresiko;
+            classCounts[labelBeresiko]++;
             badgeColor     = "bg-red-100 text-red-700 border-red-200";
-            recommendation = "Butuh pemanggilan HRD. Absensi buruk.";
+            recommendation = t('recBeresiko');
         } else if (overtimeDays >= 5 && absentDays === 0) {
-            aiClass        = "Sangat Produktif";
-            classCounts["Sangat Produktif"]++;
+            aiClass        = labelProduktif;
+            classCounts[labelProduktif]++;
             badgeColor     = "bg-blue-100 text-blue-700 border-blue-200";
-            recommendation = "Kandidat teladan. Beri insentif.";
+            recommendation = t('recSangatProduktif');
         } else if (daysPresent >= WORKING_DAYS - 2 && lateDays <= 2) {
-            aiClass        = "Stabil";
-            classCounts["Stabil"]++;
+            aiClass        = labelStabil;
+            classCounts[labelStabil]++;
             badgeColor     = "bg-green-100 text-green-700 border-green-200";
-            recommendation = "Kinerja baik dan konsisten sesuai standar.";
+            recommendation = t('recStabil');
         } else {
-            aiClass        = "Warning";
-            classCounts["Warning"]++;
+            aiClass        = labelWarning;
+            classCounts[labelWarning]++;
             badgeColor     = "bg-orange-100 text-orange-700 border-orange-200";
-            recommendation = "Kinerja rata-rata, monitor pola indisipliner.";
+            recommendation = t('recWarning');
         }
 
         tbody.innerHTML += `
             <tr class="hover:bg-purple-50/30 transition-colors">
                 <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
                     <div class="font-bold text-xs md:text-sm text-gray-900">${emp.firstName} ${emp.lastName || ''}</div>
-                    <div class="text-[9px] md:text-[10px] uppercase font-semibold text-gray-400 mt-0.5">Total Hadir: ${daysPresent} Hari</div>
+                    <div class="text-[9px] md:text-[10px] uppercase font-semibold text-gray-400 mt-0.5">${t('totalHadir')}: ${daysPresent} ${t('unitHari')}</div>
                 </td>
                 <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
                     <span class="px-2.5 md:px-3 py-1 border rounded-full text-[10px] md:text-xs font-bold shadow-sm inline-flex items-center gap-1 ${badgeColor}">
@@ -570,12 +582,15 @@ function updateChart(counts) {
     const ctx = document.getElementById('aiChart').getContext('2d');
     if (aiChartInstance) aiChartInstance.destroy();
 
+    const labels = Object.keys(counts);
+    const data   = Object.values(counts);
+
     aiChartInstance = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels  : ['Beresiko', 'Sangat Produktif', 'Stabil', 'Warning'],
+            labels,
             datasets: [{
-                data           : [counts['Beresiko'], counts['Sangat Produktif'], counts['Stabil'], counts['Warning']],
+                data,
                 backgroundColor: ['#fecaca', '#bfdbfe', '#bbf7d0', '#ffedd5'],
                 borderColor    : ['#ef4444', '#3b82f6', '#22c55e', '#f97316'],
                 borderWidth    : 1
@@ -652,40 +667,40 @@ function generateBotResponse(query) {
         return { name: emp.firstName + ' ' + (emp.lastName || ''), late, overtime, absent, logs: logs.length };
     });
 
-    if (query.includes("telat") || query.includes("terlambat")) {
+    const kwTelat  = t('kwTelat');
+    const kwLembur = t('kwLembur');
+    const kwBolos  = t('kwBolos');
+
+    if (kwTelat.some(kw => query.includes(kw))) {
         let lateEmp = stats.filter(s => s.late > 0).sort((a, b) => b.late - a.late);
         if (lateEmp.length > 0) {
-            response = "Berdasarkan database, ini adalah karyawan yang pernah <b>terlambat</b>:<br>";
-            lateEmp.slice(0, 3).forEach(s => response += `- <span class="text-orange-600 font-semibold">${s.name}</span>: ${s.late} kali<br>`);
+            response = t('botTelatHeader');
+            lateEmp.slice(0, 3).forEach(s => response += t('botTelat')(s.name, s.late));
         } else {
-            response = "Hebat! Tidak ada karyawan yang pernah terlambat sejauh ini.";
+            response = t('botNoTelat');
         }
-    } else if (query.includes("lembur") || query.includes("overtime")) {
+    } else if (kwLembur.some(kw => query.includes(kw))) {
         let ovEmp = stats.filter(s => s.overtime > 0).sort((a, b) => b.overtime - a.overtime);
         if (ovEmp.length > 0) {
-            response = "Berikut adalah karyawan dengan rekor <b>lembur</b> terbanyak:<br>";
-            ovEmp.slice(0, 3).forEach(s => response += `- <span class="text-purple-600 font-semibold">${s.name}</span>: ${s.overtime} kali<br>`);
+            response = t('botLemburHeader');
+            ovEmp.slice(0, 3).forEach(s => response += t('botLembur')(s.name, s.overtime));
         } else {
-            response = "Belum ada catatan lembur yang melebihi jam " + OVERTIME_LIMIT + ":00.";
+            response = t('botNoLembur')();
         }
-    } else if (query.includes("bolos") || query.includes("alpa") || query.includes("absen")) {
+    } else if (kwBolos.some(kw => query.includes(kw))) {
         let abEmp = stats.filter(s => s.absent > 0).sort((a, b) => b.absent - a.absent);
         if (abEmp.length > 0) {
-            response = "Karyawan yang memiliki catatan <b>tidak hadir (bolos)</b>:<br>";
-            abEmp.slice(0, 3).forEach(s => response += `- <span class="text-red-600 font-semibold">${s.name}</span>: ${s.absent} hari<br>`);
+            response = t('botBolosHeader');
+            abEmp.slice(0, 3).forEach(s => response += t('botBolos')(s.name, s.absent));
         } else {
-            response = "Sempurna! Semua karyawan rajin masuk setiap hari kerja.";
+            response = t('botNoBolos');
         }
     } else {
         let found = stats.find(s => query.includes(s.name.toLowerCase().split(' ')[0]));
         if (found) {
-            response = `Laporan AI untuk <b>${found.name}</b>:<br>
-            • Kehadiran: ${found.logs} Hari<br>
-            • Telat: ${found.late} Kali<br>
-            • Lembur: ${found.overtime} Kali<br>
-            • Bolos: ${found.absent} Hari`;
+            response = t('botLaporan')(found.name, found.logs, found.late, found.overtime, found.absent);
         } else {
-            response = "Maaf, saya kurang mengerti. Coba tanyakan spesifik seperti: <br><i>'Siapa yang sering telat?'</i> <br><i>'Tampilkan rekor lembur'</i> <br>Atau sebutkan nama depan karyawan (Misal: <i>'Cek Budi'</i>).";
+            response = t('botTidakMengerti');
         }
     }
     return response;
@@ -721,9 +736,9 @@ function openProfileDetail(nip) {
         if (tOut > OVERTIME_LIMIT)  { overtimeDays++; isOvertime = true; }
 
         let statusBadge = "";
-        if (isLate)     statusBadge += `<span class="text-orange-600 font-bold text-[9px] md:text-[10px] uppercase border border-orange-200 px-1 md:px-1.5 rounded mr-1">Telat</span>`;
-        if (isOvertime) statusBadge += `<span class="text-purple-600 font-bold text-[9px] md:text-[10px] uppercase border border-purple-200 px-1 md:px-1.5 rounded">Lembur</span>`;
-        if (!isLate && !isOvertime && l.timeOut) statusBadge = `<span class="text-green-600 text-[10px] md:text-xs">Normal</span>`;
+        if (isLate)     statusBadge += `<span class="text-orange-600 font-bold text-[9px] md:text-[10px] uppercase border border-orange-200 px-1 md:px-1.5 rounded mr-1">${t('tagTelat')}</span>`;
+        if (isOvertime) statusBadge += `<span class="text-purple-600 font-bold text-[9px] md:text-[10px] uppercase border border-purple-200 px-1 md:px-1.5 rounded">${t('tagLembur')}</span>`;
+        if (!isLate && !isOvertime && l.timeOut) statusBadge = `<span class="text-green-600 text-[10px] md:text-xs">${t('tagNormal')}</span>`;
 
         tbodyHistory.innerHTML += `
             <tr class="hover:bg-gray-50">
@@ -736,7 +751,7 @@ function openProfileDetail(nip) {
     });
 
     if (logs.length === 0) {
-        tbodyHistory.innerHTML = `<tr><td colspan="4" class="px-4 py-3 text-center text-gray-500 italic">Belum ada riwayat absen</td></tr>`;
+        tbodyHistory.innerHTML = `<tr><td colspan="4" class="px-4 py-3 text-center text-gray-500 italic">${t('belumAdaRiwayat')}</td></tr>`;
     }
 
     let daysAbsent = Math.max(0, WORKING_DAYS - daysPresent);
@@ -744,10 +759,10 @@ function openProfileDetail(nip) {
     let penalty    = daysAbsent   * ABSENCE_PENALTY;
     let final      = BASE_SALARY  + bonus - penalty;
 
-    document.getElementById('prof-stat-hadir').innerHTML  = `${daysPresent}  <span class="text-[10px] md:text-sm font-normal">hari</span>`;
-    document.getElementById('prof-stat-bolos').innerHTML  = `${daysAbsent}   <span class="text-[10px] md:text-sm font-normal">hari</span>`;
-    document.getElementById('prof-stat-telat').innerHTML  = `${lateDays}     <span class="text-[10px] md:text-sm font-normal">kali</span>`;
-    document.getElementById('prof-stat-lembur').innerHTML = `${overtimeDays} <span class="text-[10px] md:text-sm font-normal">kali</span>`;
+    document.getElementById('prof-stat-hadir').innerHTML  = `${daysPresent}  <span class="text-[10px] md:text-sm font-normal">${t('unitHari')}</span>`;
+    document.getElementById('prof-stat-bolos').innerHTML  = `${daysAbsent}   <span class="text-[10px] md:text-sm font-normal">${t('unitHari')}</span>`;
+    document.getElementById('prof-stat-telat').innerHTML  = `${lateDays}     <span class="text-[10px] md:text-sm font-normal">${t('unitKali')}</span>`;
+    document.getElementById('prof-stat-lembur').innerHTML = `${overtimeDays} <span class="text-[10px] md:text-sm font-normal">${t('unitKali')}</span>`;
 
     document.getElementById('prof-gaji-pokok').innerText     = formatRupiah(BASE_SALARY);
     document.getElementById('prof-gaji-lembur').innerText    = `+ ${formatRupiah(bonus)}`;
@@ -762,7 +777,7 @@ function openProfileDetail(nip) {
 // ============================================================
 function loadMockData() {
     isSimulated = true;
-    document.getElementById('status-text').innerText = "Mode Simulasi Offline";
+    document.getElementById('status-text').innerText = t('modeSimulasi');
     document.getElementById('status-indicator').classList.replace('bg-green-500', 'bg-orange-500');
 
     employees = [

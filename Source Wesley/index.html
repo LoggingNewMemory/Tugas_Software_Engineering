@@ -7,6 +7,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Flag icons for language toggle -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/7.2.3/css/flag-icons.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="flex h-screen overflow-hidden text-gray-800">
@@ -20,52 +22,52 @@
             <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3 shadow-md">
                 <i data-lucide="cpu" class="text-white w-5 h-5"></i>
             </div>
-            <span class="text-lg font-bold text-gray-800 tracking-tight">Smart<span class="text-blue-600">Absensi</span></span>
+            <span id="app-name" class="text-lg font-bold text-gray-800 tracking-tight">Smart<span class="text-blue-600">Absensi</span></span>
             <button onclick="toggleSidebar()" class="ml-auto md:hidden text-gray-400 hover:text-gray-700">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
         
         <nav class="flex-1 overflow-y-auto py-6">
-            <p class="px-6 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Menu Utama</p>
+            <p class="px-6 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2" data-i18n="menuUtama">Menu Utama</p>
             <ul class="space-y-1">
                 <li>
                     <a href="#" onclick="switchTab('dashboard')" id="nav-dashboard" class="flex items-center px-6 py-3 text-blue-600 bg-blue-50 border-r-4 border-blue-600 font-medium">
-                        <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i> Dashboard
+                        <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i> <span data-i18n="navDashboard">Dashboard</span>
                     </a>
                 </li>
                 <li>
                     <a href="#" onclick="switchTab('karyawan')" id="nav-karyawan" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
-                        <i data-lucide="users" class="w-5 h-5 mr-3"></i> Database Karyawan
+                        <i data-lucide="users" class="w-5 h-5 mr-3"></i> <span data-i18n="navKaryawan">Database Karyawan</span>
                     </a>
                 </li>
                 <li>
                     <a href="#" onclick="switchTab('pendaftaran')" id="nav-pendaftaran" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
-                        <i data-lucide="user-plus" class="w-5 h-5 mr-3"></i> Form Pendaftaran
+                        <i data-lucide="user-plus" class="w-5 h-5 mr-3"></i> <span data-i18n="navPendaftaran">Form Pendaftaran</span>
                     </a>
                 </li>
                 <li>
                     <a href="#" onclick="switchTab('penggajian')" id="nav-penggajian" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
-                        <i data-lucide="wallet" class="w-5 h-5 mr-3"></i> Laporan Penggajian
+                        <i data-lucide="wallet" class="w-5 h-5 mr-3"></i> <span data-i18n="navPenggajian">Laporan Penggajian</span>
                     </a>
                 </li>
                 <li>
                     <a href="#" onclick="switchTab('ai')" id="nav-ai" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
-                        <i data-lucide="brain-circuit" class="w-5 h-5 mr-3 text-purple-600"></i> AI Classification
+                        <i data-lucide="brain-circuit" class="w-5 h-5 mr-3 text-purple-600"></i> <span data-i18n="navAI">AI Classification</span>
                     </a>
                 </li>
                 <li>
                     <a href="#" onclick="switchTab('spreadsheet')" id="nav-spreadsheet" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
-                        <i data-lucide="table" class="w-5 h-5 mr-3 text-green-600"></i> Live Spreadsheet
+                        <i data-lucide="table" class="w-5 h-5 mr-3 text-green-600"></i> <span data-i18n="navSpreadsheet">Live Spreadsheet</span>
                     </a>
                 </li>
             </ul>
 
-            <p class="px-6 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-8">Sistem</p>
+            <p class="px-6 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-8" data-i18n="sistem">Sistem</p>
             <ul class="space-y-1">
                 <li>
                     <a href="#" onclick="switchTab('pengaturan')" id="nav-pengaturan" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
-                        <i data-lucide="settings" class="w-5 h-5 mr-3"></i> Integrasi Google
+                        <i data-lucide="settings" class="w-5 h-5 mr-3"></i> <span data-i18n="navPengaturan">Integrasi Google</span>
                     </a>
                 </li>
             </ul>
@@ -74,7 +76,7 @@
         <div class="p-4 border-t border-gray-100 bg-gray-50">
             <div class="flex items-center space-x-2 text-xs px-2 py-1.5 rounded-md">
                 <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse flex-shrink-0" id="status-indicator"></span>
-                <span class="font-medium text-gray-600 truncate" id="status-text">Mode Simulasi Offline</span>
+                <span class="font-medium text-gray-600 truncate" id="status-text" data-i18n="modeSimulasi">Mode Simulasi Offline</span>
             </div>
         </div>
     </aside>
@@ -87,16 +89,22 @@
                 <button onclick="toggleSidebar()" class="md:hidden mr-3 p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
                     <i data-lucide="menu"></i>
                 </button>
-                <h1 class="text-lg md:text-xl font-semibold text-gray-800 truncate" id="page-title">Overview Dashboard</h1>
+                <h1 class="text-lg md:text-xl font-semibold text-gray-800 truncate" id="page-title" data-i18n="titleDashboard">Overview Dashboard</h1>
             </div>
-            <div class="flex items-center">
+            <div class="flex items-center gap-2 md:gap-3">
+                <!-- Language Toggle -->
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Switch to English"
+                    class="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors border border-gray-200 shadow-sm">
+                    <span class="fi fi-gb"></span> EN
+                </button>
+                <!-- Auto-refresh badge -->
                 <div title="Tarik ke bawah (scroll) untuk sinkronisasi manual" class="flex items-center bg-green-50 text-green-600 px-2.5 py-1.5 md:px-3 md:py-1.5 rounded-lg text-[10px] md:text-sm font-medium shadow-sm border border-green-100">
                     <span class="relative flex h-2 w-2 mr-1.5 md:mr-2.5">
                       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                       <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                     </span>
-                    <span class="hidden sm:inline">Auto-Refresh Aktif</span>
-                    <span class="sm:hidden">Live</span>
+                    <span class="hidden sm:inline" data-i18n="autoRefreshAktif">Auto-Refresh Aktif</span>
+                    <span class="sm:hidden" data-i18n="live">Live</span>
                 </div>
             </div>
         </header>
@@ -111,7 +119,7 @@
                             <i data-lucide="users" class="w-5 h-5 md:w-6 md:h-6"></i>
                         </div>
                         <div>
-                            <p class="text-xs md:text-sm font-medium text-gray-500">Total Karyawan</p>
+                            <p class="text-xs md:text-sm font-medium text-gray-500" data-i18n="totalKaryawan">Total Karyawan</p>
                             <h3 class="text-xl md:text-2xl font-bold text-gray-800" id="stat-total-emp">0</h3>
                         </div>
                     </div>
@@ -120,7 +128,7 @@
                             <i data-lucide="user-check" class="w-5 h-5 md:w-6 md:h-6"></i>
                         </div>
                         <div>
-                            <p class="text-xs md:text-sm font-medium text-gray-500">Hadir Hari Ini</p>
+                            <p class="text-xs md:text-sm font-medium text-gray-500" data-i18n="hadirHariIni">Hadir Hari Ini</p>
                             <h3 class="text-xl md:text-2xl font-bold text-gray-800" id="stat-present">0</h3>
                         </div>
                     </div>
@@ -129,7 +137,7 @@
                             <i data-lucide="clock-4" class="w-5 h-5 md:w-6 md:h-6"></i>
                         </div>
                         <div>
-                            <p class="text-xs md:text-sm font-medium text-gray-500">Terlambat</p>
+                            <p class="text-xs md:text-sm font-medium text-gray-500" data-i18n="terlambat">Terlambat</p>
                             <h3 class="text-xl md:text-2xl font-bold text-gray-800" id="stat-late">0</h3>
                         </div>
                     </div>
@@ -138,7 +146,7 @@
                             <i data-lucide="moon" class="w-5 h-5 md:w-6 md:h-6"></i>
                         </div>
                         <div>
-                            <p class="text-xs md:text-sm font-medium text-gray-500">Lembur</p>
+                            <p class="text-xs md:text-sm font-medium text-gray-500" data-i18n="lembur">Lembur</p>
                             <h3 class="text-xl md:text-2xl font-bold text-gray-800" id="stat-overtime">0</h3>
                         </div>
                     </div>
@@ -146,18 +154,18 @@
 
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden w-full">
                     <div class="px-4 md:px-6 py-4 md:py-5 border-b border-gray-100 bg-gray-50/50">
-                        <h2 class="font-semibold text-gray-800 text-sm md:text-base">Log Absensi Terbaru</h2>
+                        <h2 class="font-semibold text-gray-800 text-sm md:text-base" data-i18n="logAbsensiTerbaru">Log Absensi Terbaru</h2>
                     </div>
                     <div class="overflow-x-auto max-h-[60vh] md:max-h-96 overflow-y-auto relative scroll-smooth w-full">
                         <table class="w-full text-left min-w-max">
                             <thead class="sticky top-0 bg-white shadow-sm z-10">
                                 <tr class="text-gray-400 text-[10px] md:text-xs uppercase tracking-wider border-b border-gray-100">
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Tanggal</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Jam Masuk</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Jam Keluar</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Nama Karyawan</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Jabatan</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Catatan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colTanggal">Tanggal</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colJamMasuk">Jam Masuk</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colJamKeluar">Jam Keluar</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colNamaKaryawan">Nama Karyawan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colJabatan">Jabatan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colCatatan">Catatan</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-50" id="recent-logs-body"></tbody>
@@ -170,19 +178,19 @@
             <div id="tab-karyawan" class="tab-content space-y-4 md:space-y-6 max-w-7xl mx-auto w-full">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                     <div class="px-4 md:px-6 py-4 md:py-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
-                        <h2 class="font-semibold text-gray-800 text-sm md:text-base">Daftar Pemegang Kartu</h2>
+                        <h2 class="font-semibold text-gray-800 text-sm md:text-base" data-i18n="daftarPemegangKartu">Daftar Pemegang Kartu</h2>
                         <button onclick="switchTab('pendaftaran')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 md:px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition-colors flex items-center shadow-sm">
-                            <i data-lucide="plus" class="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2"></i> Baru
+                            <i data-lucide="plus" class="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2"></i> <span data-i18n="btnBaru">Baru</span>
                         </button>
                     </div>
                     <div class="overflow-x-auto w-full">
                         <table class="w-full text-left min-w-max">
                             <thead>
                                 <tr class="text-gray-400 text-[10px] md:text-xs uppercase tracking-wider border-b border-gray-100 bg-gray-50/20">
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">UID Kartu</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Karyawan</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Jabatan</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap">Aksi</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colUIDKartu">UID Kartu</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colKaryawan">Karyawan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colJabatan">Jabatan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap" data-i18n="colAksi">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-50" id="employee-table-body"></tbody>
@@ -198,41 +206,41 @@
                         <div class="w-10 h-10 md:w-12 md:h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
                             <i data-lucide="user-plus" class="w-5 h-5 md:w-6 md:h-6"></i>
                         </div>
-                        <h2 class="text-xl md:text-2xl font-bold">Registrasi Kartu Baru</h2>
-                        <p class="text-blue-100 text-xs md:text-sm mt-1 px-4">Daftarkan Karyawan dan ID Kartu RFID ke Database</p>
+                        <h2 class="text-xl md:text-2xl font-bold" data-i18n="registrasiKartuBaru">Registrasi Kartu Baru</h2>
+                        <p class="text-blue-100 text-xs md:text-sm mt-1 px-4" data-i18n="subtitleRegistrasi">Daftarkan Karyawan dan ID Kartu RFID ke Database</p>
                     </div>
 
                     <form id="regForm" onsubmit="submitRegistration(event)" class="p-5 md:p-8 space-y-4 md:space-y-5">
                         <div class="bg-amber-50 border border-amber-200 p-3 md:p-4 rounded-xl flex items-start gap-3 mb-2 md:mb-4">
                             <i data-lucide="info" class="w-4 h-4 md:w-5 md:h-5 text-amber-600 mt-0.5 flex-shrink-0"></i>
-                            <p class="text-[11px] md:text-xs text-amber-800 leading-relaxed">Saat menempelkan kartu baru ke alat, alat akan berbunyi panjang dan LCD menampilkan ID Kartu (UID). <b>Masukkan UID tersebut ke form ini.</b></p>
+                            <p class="text-[11px] md:text-xs text-amber-800 leading-relaxed" data-i18n="infoRFID" data-i18n-html>Saat menempelkan kartu baru ke alat, alat akan berbunyi panjang dan LCD menampilkan ID Kartu (UID). <b>Masukkan UID tersebut ke form ini.</b></p>
                         </div>
 
                         <div>
-                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5">UID Kartu RFID <span class="text-red-500">*</span></label>
+                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelUID">UID Kartu RFID</label> <span class="text-red-500">*</span>
                             <div class="relative">
                                 <i data-lucide="credit-card" class="w-4 h-4 md:w-5 md:h-5 text-gray-400 absolute left-3 top-3.5 md:top-3.5"></i>
-                                <input type="text" id="reg-nip" required class="w-full border border-gray-300 rounded-xl pl-9 md:pl-10 pr-4 py-2.5 md:py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-mono uppercase bg-gray-50" placeholder="Contoh: A1B2C3D4">
+                                <input type="text" id="reg-nip" required data-i18n="placeholderUID" placeholder="Contoh: A1B2C3D4" class="w-full border border-gray-300 rounded-xl pl-9 md:pl-10 pr-4 py-2.5 md:py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-mono uppercase bg-gray-50">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                             <div>
-                                <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5">Nama Depan <span class="text-red-500">*</span></label>
-                                <input type="text" id="reg-fname" required class="w-full border border-gray-300 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Budi">
+                                <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelNamaDepan">Nama Depan</label> <span class="text-red-500">*</span>
+                                <input type="text" id="reg-fname" required data-i18n="placeholderNamaDepan" placeholder="Budi" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5">Nama Belakang</label>
-                                <input type="text" id="reg-lname" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Santoso">
+                                <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelNamaBelakang">Nama Belakang</label>
+                                <input type="text" id="reg-lname" data-i18n="placeholderNamaBelakang" placeholder="Santoso" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5">Jabatan <span class="text-red-500">*</span></label>
+                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1.5" data-i18n="labelJabatan">Jabatan</label> <span class="text-red-500">*</span>
                             <div class="relative">
                                 <i data-lucide="briefcase" class="w-4 h-4 md:w-5 md:h-5 text-gray-400 absolute left-3 top-3.5 md:top-3.5"></i>
                                 <select id="reg-pos" required class="w-full border border-gray-300 rounded-xl pl-9 md:pl-10 pr-4 py-2.5 md:py-3 text-sm appearance-none outline-none focus:ring-2 focus:ring-blue-500 bg-white">
-                                    <option value="" disabled selected>Pilih Jabatan...</option>
+                                    <option value="" disabled selected data-i18n="pilihanJabatan">Pilih Jabatan...</option>
                                     <option value="Staff">Staff</option>
                                     <option value="Teknisi">Teknisi</option>
                                     <option value="Admin">Admin</option>
@@ -243,7 +251,7 @@
 
                         <div class="pt-4 mt-2 border-t border-gray-100">
                             <button type="submit" id="btn-register" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 md:py-3.5 px-4 rounded-xl shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center text-sm md:text-base">
-                                <i data-lucide="save" class="w-4 h-4 md:w-5 md:h-5 mr-2"></i> Simpan ke Database
+                                <i data-lucide="save" class="w-4 h-4 md:w-5 md:h-5 mr-2"></i> <span data-i18n="btnSimpan">Simpan ke Database</span>
                             </button>
                         </div>
                     </form>
@@ -257,19 +265,19 @@
                         <i data-lucide="info" class="w-5 h-5 text-blue-600"></i>
                     </div>
                     <div class="w-full">
-                        <p class="font-semibold mb-2 text-sm md:text-base flex items-center gap-2 sm:block"><i data-lucide="info" class="w-4 h-4 text-blue-600 sm:hidden"></i> Aturan Penggajian (22 Hari Kerja):</p>
+                        <p class="font-semibold mb-2 text-sm md:text-base flex items-center gap-2 sm:block"><i data-lucide="info" class="w-4 h-4 text-blue-600 sm:hidden"></i> <span data-i18n="aturanPenggajian">Aturan Penggajian (22 Hari Kerja):</span></p>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 md:gap-4 mt-2">
                             <div class="bg-white/80 px-3 py-2.5 rounded-lg border border-blue-50 flex justify-between sm:block items-center">
-                                <span class="block text-[10px] md:text-xs text-gray-500 sm:mb-1">Gaji Pokok</span>
+                                <span class="block text-[10px] md:text-xs text-gray-500 sm:mb-1" data-i18n="gajiPokok">Gaji Pokok</span>
                                 <span class="font-bold text-sm md:text-base">Rp 5.000.000</span>
                             </div>
                             <div class="bg-white/80 px-3 py-2.5 rounded-lg border border-blue-50 flex justify-between sm:block items-center">
-                                <span class="block text-[10px] md:text-xs text-gray-500 sm:mb-1">Bonus Lembur</span>
-                                <span class="font-bold text-green-600 text-sm md:text-base">+ Rp 75.000 <span class="font-normal text-[10px] md:text-xs text-gray-500">/hari</span></span>
+                                <span class="block text-[10px] md:text-xs text-gray-500 sm:mb-1" data-i18n="bonusLembur">Bonus Lembur</span>
+                                <span class="font-bold text-green-600 text-sm md:text-base">+ Rp 75.000 <span class="font-normal text-[10px] md:text-xs text-gray-500" data-i18n="perHari">/hari</span></span>
                             </div>
                             <div class="bg-white/80 px-3 py-2.5 rounded-lg border border-blue-50 flex justify-between sm:block items-center">
-                                <span class="block text-[10px] md:text-xs text-gray-500 sm:mb-1">Potongan Bolos</span>
-                                <span class="font-bold text-red-600 text-sm md:text-base">- Rp 25.000 <span class="font-normal text-[10px] md:text-xs text-gray-500">/hari</span></span>
+                                <span class="block text-[10px] md:text-xs text-gray-500 sm:mb-1" data-i18n="potonganBolos">Potongan Bolos</span>
+                                <span class="font-bold text-red-600 text-sm md:text-base">- Rp 25.000 <span class="font-normal text-[10px] md:text-xs text-gray-500" data-i18n="perHari">/hari</span></span>
                             </div>
                         </div>
                     </div>
@@ -277,18 +285,18 @@
 
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden w-full">
                     <div class="px-4 md:px-6 py-4 md:py-5 border-b border-gray-100 bg-gray-50/50">
-                        <h2 class="font-semibold text-gray-800 text-sm md:text-base">Kalkulasi Gaji Akhir (Otomatis)</h2>
+                        <h2 class="font-semibold text-gray-800 text-sm md:text-base" data-i18n="kalkulasiGaji">Kalkulasi Gaji Akhir (Otomatis)</h2>
                     </div>
                     <div class="overflow-x-auto w-full">
                         <table class="w-full text-left min-w-max">
                             <thead>
                                 <tr class="text-gray-400 text-[10px] md:text-xs uppercase tracking-wider border-b border-gray-100">
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Karyawan</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap">Kehadiran</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap">Lembur</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap">Potongan</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-right whitespace-nowrap">Estimasi Gaji Bersih</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap">Slip</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colKaryawan">Karyawan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap" data-i18n="colKehadiran">Kehadiran</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap" data-i18n="colLembur">Lembur</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap" data-i18n="colPotongan">Potongan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-right whitespace-nowrap" data-i18n="colEstimasiGaji">Estimasi Gaji Bersih</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium text-center whitespace-nowrap" data-i18n="colSlip">Slip</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-50" id="salary-table-body"></tbody>
@@ -305,8 +313,8 @@
                             <i data-lucide="bot" class="w-5 h-5 md:w-6 md:h-6 text-white"></i>
                         </div>
                         <div>
-                            <h2 class="text-lg md:text-xl font-bold">AI Analytics & Assistant</h2>
-                            <p class="text-purple-100 text-[11px] md:text-sm mt-0.5 md:mt-1 leading-snug">Visualisasi pola kehadiran dan tanyakan laporan telat/lembur langsung pada Bot.</p>
+                            <h2 class="text-lg md:text-xl font-bold" data-i18n="aiTitle">AI Analytics & Assistant</h2>
+                            <p class="text-purple-100 text-[11px] md:text-sm mt-0.5 md:mt-1 leading-snug" data-i18n="aiSubtitle">Visualisasi pola kehadiran dan tanyakan laporan telat/lembur langsung pada Bot.</p>
                         </div>
                     </div>
                 </div>
@@ -315,7 +323,7 @@
                     <!-- Box Kiri: Diagram (Chart.js) -->
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 md:p-6 flex flex-col">
                         <h3 class="font-semibold text-gray-800 text-sm md:text-base mb-4 flex items-center gap-2">
-                            <i data-lucide="pie-chart" class="w-4 h-4 text-purple-500"></i> Distribusi Kinerja Karyawan
+                            <i data-lucide="pie-chart" class="w-4 h-4 text-purple-500"></i> <span data-i18n="distribusiKinerja">Distribusi Kinerja Karyawan</span>
                         </h3>
                         <div class="relative flex-1 min-h-[200px] md:min-h-[250px] w-full flex items-center justify-center">
                             <canvas id="aiChart"></canvas>
@@ -329,8 +337,8 @@
                                 <i data-lucide="sparkles" class="w-4 h-4 text-purple-700"></i>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-purple-900 text-sm">HR Assistant Bot</h3>
-                                <p class="text-[10px] text-purple-600">Online & Siap Membantu</p>
+                                <h3 class="font-semibold text-purple-900 text-sm" data-i18n="hrAssistantBot">HR Assistant Bot</h3>
+                                <p class="text-[10px] text-purple-600" data-i18n="hrOnline">Online & Siap Membantu</p>
                             </div>
                         </div>
                         <div id="chat-messages" class="flex-1 overflow-y-auto p-4 bg-gray-50 text-sm scroll-smooth">
@@ -338,14 +346,14 @@
                                 <div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-1">
                                     <i data-lucide="bot" class="w-3 h-3 md:w-4 md:h-4 text-purple-600"></i>
                                 </div>
-                                <div class="bg-white border border-gray-100 text-gray-700 p-2.5 md:p-3 rounded-xl rounded-tl-none max-w-[85%] text-[11px] md:text-sm shadow-sm chat-bubble">
+                                <div id="chat-welcome-msg" class="bg-white border border-gray-100 text-gray-700 p-2.5 md:p-3 rounded-xl rounded-tl-none max-w-[85%] text-[11px] md:text-sm shadow-sm chat-bubble">
                                     Halo Admin! Saya dapat merangkum data database otomatis. Coba ketik: <br>
                                     <b class="text-purple-600">"siapa yang sering telat?"</b> atau <b class="text-purple-600">"rekor lembur"</b>.
                                 </div>
                             </div>
                         </div>
                         <div class="p-3 bg-white border-t border-gray-100 flex gap-2 flex-shrink-0">
-                            <input type="text" id="chat-input" placeholder="Tanya sesuatu..." class="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-xs md:text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500" onkeypress="handleChatKeyPress(event)">
+                            <input type="text" id="chat-input" data-i18n="chatPlaceholder" placeholder="Tanya sesuatu..." class="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-xs md:text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500" onkeypress="handleChatKeyPress(event)">
                             <button onclick="sendChatMessage()" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-xl transition-colors shadow-sm flex items-center justify-center">
                                 <i data-lucide="send" class="w-4 h-4"></i>
                             </button>
@@ -355,15 +363,15 @@
 
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden w-full mt-4">
                     <div class="px-4 md:px-6 py-3 border-b border-gray-100 bg-gray-50/50">
-                        <h3 class="font-semibold text-gray-800 text-sm">Tabel Rincian Klasifikasi</h3>
+                        <h3 class="font-semibold text-gray-800 text-sm" data-i18n="tabelKlasifikasi">Tabel Rincian Klasifikasi</h3>
                     </div>
                     <div class="overflow-x-auto w-full">
                         <table class="w-full text-left min-w-max">
                             <thead>
                                 <tr class="text-gray-400 text-[10px] md:text-xs uppercase tracking-wider border-b border-gray-100 bg-gray-50/50">
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Karyawan</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Klasifikasi (AI)</th>
-                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap">Rekomendasi Sistem</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colKaryawan">Karyawan</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colKlasifikasiAI">Klasifikasi (AI)</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 font-medium whitespace-nowrap" data-i18n="colRekomendasi">Rekomendasi Sistem</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-50" id="ai-classification-body"></tbody>
@@ -378,18 +386,18 @@
                     <div class="px-4 md:px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 flex-shrink-0">
                         <div>
                             <h2 class="font-semibold text-gray-800 text-sm md:text-base flex items-center gap-2">
-                                <i data-lucide="table" class="w-5 h-5 text-green-600"></i> Google Sheets (Live View)
+                                <i data-lucide="table" class="w-5 h-5 text-green-600"></i> <span data-i18n="googleSheetsLive">Google Sheets (Live View)</span>
                             </h2>
-                            <p class="text-[10px] md:text-xs text-gray-500 mt-0.5">Memantau langsung data mentah dari Spreadsheet.</p>
+                            <p class="text-[10px] md:text-xs text-gray-500 mt-0.5" data-i18n="memantauData">Memantau langsung data mentah dari Spreadsheet.</p>
                         </div>
                         <button onclick="window.open(SPREADSHEET_EDIT_URL, '_blank')" class="bg-green-600 hover:bg-green-700 text-white px-3 md:px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition-colors flex items-center shadow-sm">
-                            <i data-lucide="external-link" class="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2"></i> Buka Penuh
+                            <i data-lucide="external-link" class="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2"></i> <span data-i18n="btnBukaPenuh">Buka Penuh</span>
                         </button>
                     </div>
                     <div class="bg-amber-50 p-2 text-center border-b border-amber-100">
                         <p class="text-[10px] md:text-xs text-amber-800 font-medium">
                             <i data-lucide="alert-triangle" class="w-3 h-3 inline-block mr-1"></i>
-                            Jika tabel tidak muncul: Buka Spreadsheet Anda > Klik <b>File</b> > <b>Bagikan</b> > <b>Publikasikan ke web</b> > Pilih <b>Sematkan</b>. Salin linknya ke variabel SPREADSHEET_URL.
+                            <span data-i18n="warningSpreadsheet" data-i18n-html>Jika tabel tidak muncul: Buka Spreadsheet Anda > Klik <b>File</b> > <b>Bagikan</b> > <b>Publikasikan ke web</b> > Pilih <b>Sematkan</b>. Salin linknya ke variabel SPREADSHEET_URL.</span>
                         </p>
                     </div>
                     <div class="flex-1 w-full bg-gray-100 relative">
@@ -406,27 +414,27 @@
                             <i data-lucide="link" class="w-5 h-5 md:w-6 md:h-6 text-gray-600"></i>
                         </div>
                         <div>
-                            <h2 class="text-lg md:text-xl font-semibold text-gray-800">Koneksi Database (Google)</h2>
-                            <p class="text-xs md:text-sm text-gray-500 mt-1">Hubungkan UI web ini dengan API Apps Script Anda.</p>
+                            <h2 class="text-lg md:text-xl font-semibold text-gray-800" data-i18n="koneksiDatabase">Koneksi Database (Google)</h2>
+                            <p class="text-xs md:text-sm text-gray-500 mt-1" data-i18n="subtitleKoneksi">Hubungkan UI web ini dengan API Apps Script Anda.</p>
                         </div>
                     </div>
                     <div class="space-y-4 md:space-y-5 flex-1">
                         <div class="bg-blue-50 border border-blue-100 p-3 md:p-4 rounded-xl flex items-start gap-3 mb-2">
                             <i data-lucide="alert-circle" class="w-4 h-4 md:w-5 md:h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
-                            <p class="text-[11px] md:text-xs text-blue-800 leading-relaxed">
+                            <p class="text-[11px] md:text-xs text-blue-800 leading-relaxed" data-i18n="infoURLScript" data-i18n-html>
                                 URL harus berawalan <strong>https://script.google.com/...</strong><br/>
                                 Sistem web ini sudah <strong>TERKUNCI PERMANEN</strong> dengan URL Script Anda.
                             </p>
                         </div>
                         <div>
-                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1.5 md:mb-2">URL Google Web App</label>
+                            <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1.5 md:mb-2" data-i18n="labelURLWebApp">URL Google Web App</label>
                             <input type="text" id="api-url" readonly class="w-full border border-gray-300 rounded-xl px-4 py-2.5 md:py-3 outline-none font-mono text-[10px] md:text-sm overflow-hidden text-ellipsis bg-gray-100 text-gray-500 cursor-not-allowed">
                         </div>
-                    </div>
-                    <div class="pt-4 mt-auto">
-                        <button onclick="fetchData()" class="w-full bg-gray-800 hover:bg-gray-900 text-white px-4 py-3 rounded-xl text-sm font-semibold transition-colors shadow-sm flex items-center justify-center">
-                            <i data-lucide="refresh-cw" class="w-4 h-4 mr-2"></i> Sinkronisasi Sekarang
-                        </button>
+                        <div class="pt-4 mt-auto">
+                            <button onclick="fetchData()" class="w-full bg-gray-800 hover:bg-gray-900 text-white px-4 py-3 rounded-xl text-sm font-semibold transition-colors shadow-sm flex items-center justify-center">
+                                <i data-lucide="refresh-cw" class="w-4 h-4 mr-2"></i> <span data-i18n="btnSinkronisasi">Sinkronisasi Sekarang</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -442,9 +450,9 @@
                 <div class="flex items-center gap-3 md:gap-5">
                     <div class="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-xl md:text-2xl font-bold shadow-lg flex-shrink-0" id="prof-avatar">A</div>
                     <div>
-                        <h2 class="text-lg md:text-2xl font-bold text-gray-800 leading-tight" id="prof-name">Nama Karyawan</h2>
+                        <h2 class="text-lg md:text-2xl font-bold text-gray-800 leading-tight" id="prof-name" data-i18n="modalNamaKaryawan">Nama Karyawan</h2>
                         <div class="flex flex-wrap items-center gap-2 mt-1.5 md:mt-2">
-                            <span class="px-2 py-0.5 bg-gray-200 text-gray-700 text-[10px] md:text-xs font-semibold rounded-md" id="prof-pos">Jabatan</span>
+                            <span class="px-2 py-0.5 bg-gray-200 text-gray-700 text-[10px] md:text-xs font-semibold rounded-md" id="prof-pos" data-i18n="modalJabatan">Jabatan</span>
                             <span class="text-[10px] md:text-sm text-gray-500 font-mono flex items-center gap-1"><i data-lucide="credit-card" class="w-3 h-3 md:w-4 md:h-4"></i> UID: <span id="prof-nip">A1B2C3</span></span>
                         </div>
                     </div>
@@ -457,55 +465,55 @@
             <div class="p-4 md:p-8 overflow-y-auto flex-1 bg-white space-y-6 md:space-y-8 rounded-b-3xl">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
                     <div class="bg-green-50/50 border border-green-100 rounded-xl md:rounded-2xl p-3 md:p-4 text-center">
-                        <p class="text-[10px] md:text-xs font-semibold text-green-600 uppercase tracking-wide mb-0.5 md:mb-1">Hadir</p>
-                        <p class="text-lg md:text-2xl font-bold text-green-700" id="prof-stat-hadir">0 <span class="text-xs md:text-sm font-normal">hari</span></p>
+                        <p class="text-[10px] md:text-xs font-semibold text-green-600 uppercase tracking-wide mb-0.5 md:mb-1" data-i18n="hadir">Hadir</p>
+                        <p class="text-lg md:text-2xl font-bold text-green-700" id="prof-stat-hadir">0 <span class="text-xs md:text-sm font-normal" data-i18n="unitHari">hari</span></p>
                     </div>
                     <div class="bg-red-50/50 border border-red-100 rounded-xl md:rounded-2xl p-3 md:p-4 text-center">
-                        <p class="text-[10px] md:text-xs font-semibold text-red-600 uppercase tracking-wide mb-0.5 md:mb-1">Bolos</p>
-                        <p class="text-lg md:text-2xl font-bold text-red-700" id="prof-stat-bolos">0 <span class="text-xs md:text-sm font-normal">hari</span></p>
+                        <p class="text-[10px] md:text-xs font-semibold text-red-600 uppercase tracking-wide mb-0.5 md:mb-1" data-i18n="bolos">Bolos</p>
+                        <p class="text-lg md:text-2xl font-bold text-red-700" id="prof-stat-bolos">0 <span class="text-xs md:text-sm font-normal" data-i18n="unitHari">hari</span></p>
                     </div>
                     <div class="bg-orange-50/50 border border-orange-100 rounded-xl md:rounded-2xl p-3 md:p-4 text-center">
-                        <p class="text-[10px] md:text-xs font-semibold text-orange-600 uppercase tracking-wide mb-0.5 md:mb-1">Telat</p>
-                        <p class="text-lg md:text-2xl font-bold text-orange-700" id="prof-stat-telat">0 <span class="text-xs md:text-sm font-normal">kali</span></p>
+                        <p class="text-[10px] md:text-xs font-semibold text-orange-600 uppercase tracking-wide mb-0.5 md:mb-1" data-i18n="telat">Telat</p>
+                        <p class="text-lg md:text-2xl font-bold text-orange-700" id="prof-stat-telat">0 <span class="text-xs md:text-sm font-normal" data-i18n="unitKali">kali</span></p>
                     </div>
                     <div class="bg-purple-50/50 border border-purple-100 rounded-xl md:rounded-2xl p-3 md:p-4 text-center">
-                        <p class="text-[10px] md:text-xs font-semibold text-purple-600 uppercase tracking-wide mb-0.5 md:mb-1">Lembur</p>
-                        <p class="text-lg md:text-2xl font-bold text-purple-700" id="prof-stat-lembur">0 <span class="text-xs md:text-sm font-normal">kali</span></p>
+                        <p class="text-[10px] md:text-xs font-semibold text-purple-600 uppercase tracking-wide mb-0.5 md:mb-1" data-i18n="lembur">Lembur</p>
+                        <p class="text-lg md:text-2xl font-bold text-purple-700" id="prof-stat-lembur">0 <span class="text-xs md:text-sm font-normal" data-i18n="unitKali">kali</span></p>
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="text-xs md:text-sm font-bold text-gray-800 uppercase tracking-wider mb-3 md:mb-4 border-b pb-2">Rincian Slip Gaji</h3>
+                    <h3 class="text-xs md:text-sm font-bold text-gray-800 uppercase tracking-wider mb-3 md:mb-4 border-b pb-2" data-i18n="rincianSlipGaji">Rincian Slip Gaji</h3>
                     <div class="bg-gray-50 rounded-xl md:rounded-2xl p-4 md:p-6 space-y-3 md:space-y-4 border border-gray-100">
                         <div class="flex justify-between items-center text-xs md:text-sm">
-                            <span class="text-gray-600">Gaji Pokok</span>
+                            <span class="text-gray-600" data-i18n="gajiPokok">Gaji Pokok</span>
                             <span class="font-medium text-gray-900" id="prof-gaji-pokok">Rp 5.000.000</span>
                         </div>
                         <div class="flex justify-between items-center text-xs md:text-sm">
-                            <span class="text-gray-600 flex items-center gap-1.5 md:gap-2"><i data-lucide="plus-circle" class="w-3 h-3 md:w-4 md:h-4 text-green-500"></i> Lembur</span>
+                            <span class="text-gray-600 flex items-center gap-1.5 md:gap-2"><i data-lucide="plus-circle" class="w-3 h-3 md:w-4 md:h-4 text-green-500"></i> <span data-i18n="lembur">Lembur</span></span>
                             <span class="font-medium text-green-600" id="prof-gaji-lembur">+ Rp 0</span>
                         </div>
                         <div class="flex justify-between items-center text-xs md:text-sm">
-                            <span class="text-gray-600 flex items-center gap-1.5 md:gap-2"><i data-lucide="minus-circle" class="w-3 h-3 md:w-4 md:h-4 text-red-500"></i> Potongan Alpa</span>
+                            <span class="text-gray-600 flex items-center gap-1.5 md:gap-2"><i data-lucide="minus-circle" class="w-3 h-3 md:w-4 md:h-4 text-red-500"></i> <span data-i18n="potonganAlpa">Potongan Alpa</span></span>
                             <span class="font-medium text-red-600" id="prof-gaji-potongan">- Rp 0</span>
                         </div>
                         <div class="pt-3 md:pt-4 mt-3 md:mt-4 border-t border-gray-200 flex justify-between items-center">
-                            <span class="font-bold text-gray-800 text-xs md:text-base">Take Home Pay</span>
+                            <span class="font-bold text-gray-800 text-xs md:text-base" data-i18n="takeHomePay">Take Home Pay</span>
                             <span class="text-lg md:text-2xl font-black text-blue-600" id="prof-gaji-final">Rp 0</span>
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="text-xs md:text-sm font-bold text-gray-800 uppercase tracking-wider mb-3 md:mb-4 border-b pb-2">Riwayat Log Absensi</h3>
+                    <h3 class="text-xs md:text-sm font-bold text-gray-800 uppercase tracking-wider mb-3 md:mb-4 border-b pb-2" data-i18n="riwayatLog">Riwayat Log Absensi</h3>
                     <div class="overflow-x-auto bg-white border border-gray-100 rounded-xl max-h-48 md:max-h-60 overflow-y-auto w-full">
                         <table class="w-full text-left text-[10px] md:text-sm min-w-max">
                             <thead class="bg-gray-50 text-gray-500 sticky top-0 shadow-sm z-10">
                                 <tr>
-                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap">Tanggal</th>
-                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap">Masuk</th>
-                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap">Pulang</th>
-                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap">Catatan</th>
+                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap" data-i18n="colTanggal">Tanggal</th>
+                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap" data-i18n="colMasuk">Masuk</th>
+                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap" data-i18n="colPulang">Pulang</th>
+                                    <th class="px-3 md:px-4 py-2 md:py-3 font-medium whitespace-nowrap" data-i18n="colCatatan">Catatan</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-100" id="prof-history-body"></tbody>
@@ -525,9 +533,10 @@
     <!-- Sync Popup Overlay (Pull to Refresh) -->
     <div id="sync-popup" class="fixed top-0 left-1/2 transform -translate-x-1/2 -translate-y-[150%] transition-transform duration-300 z-[100] bg-white px-4 md:px-5 py-2 md:py-3 rounded-full shadow-lg border border-gray-100 flex items-center gap-2 md:gap-3">
         <i data-lucide="arrow-down-circle" class="w-4 h-4 md:w-5 md:h-5 text-blue-600" id="sync-spinner"></i>
-        <span id="sync-text" class="font-medium text-xs md:text-sm text-gray-700">Tarik ke bawah...</span>
+        <span id="sync-text" class="font-medium text-xs md:text-sm text-gray-700" data-i18n="syncTarik">Tarik ke bawah...</span>
     </div>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
